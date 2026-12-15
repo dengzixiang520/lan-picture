@@ -1,0 +1,84 @@
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#explore{
+ height:50px;padding:0 20px;border:1px solid #bfefff42;border-radius:var(--r-pill);
+ background:linear-gradient(155deg,#10293db8,#081929c8);color:#ccf9f2;
+ backdrop-filter:blur(14px) saturate(135%);box-shadow:var(--inner-glow),0 8px 24px #020a1659;
+ font-weight:530;letter-spacing:.03em;
+}
+#explore:hover,#more:hover,#atlas button:not(.cta):hover{background:#8bf2e622;border-color:#8cf3e175;color:var(--mint)}
+#more{
+ width:34px;height:34px;flex:none;border:1px solid var(--line-strong);border-radius:50%;
+ background:linear-gradient(160deg,#12263bd9,#091727e6);box-shadow:var(--inner-glow);
+}
+#explore svg,#more svg{width:17px}
+.exploring :is(#feature,.carouselDock,#lakes,.footnote,.dragTip),.flat #explore,.flat #overlay{display:none}
+.exploring:after{background:linear-gradient(180deg,#030c1e78,transparent 23%,transparent 80%,#030c1e5c)!important}
+#factor{font:550 11.5px/32px Inter,system-ui;text-align:center;color:var(--mint);font-variant-numeric:tabular-nums}
+#finder,#lakeCard,#legend,#atlasTip{position:absolute;left:var(--pad)}
+#finder{top:calc(var(--bar) + 22px);width:min(352px,90vw);z-index:2}
+.finderTop,#lakeCard,#results,#atlasTip{
+ background:linear-gradient(165deg,#0b1d30e8,#05111ef0);border:1px solid var(--line-strong);
+ backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+ box-shadow:var(--inner-glow),var(--shadow-hud);border-radius:var(--r-xl);
+}
+.finderTop{display:flex;align-items:center;height:50px}
+#back{font:21px system-ui;width:46px;height:100%;border-radius:var(--r-xl) 0 0 var(--r-xl)}
+#query{outline:none;flex:1;min-width:0;border:0;background:none;border-left:1px solid var(--line);padding:0 12px}
+#query::placeholder{color:#8faac0}
+#browse{color:var(--mint);padding:0 15px;height:100%;border-radius:0 var(--r-xl) var(--r-xl) 0;font-weight:540}
+#results{margin-top:8px;overflow:auto;max-height:calc(100dvh - var(--bar) - 125px);overscroll-behavior:contain;padding:8px;scrollbar-color:#39516b transparent;scrollbar-width:thin}
+#results small{display:block;margin:8px 10px;color:#93aec4;letter-spacing:.03em;font-size:11.5px}
+#results button{width:100%;padding:10px;justify-content:space-between;border-radius:var(--r-sm);text-align:left;white-space:normal}
+#results span{color:#8ea9be;font-size:12px;text-align:right;max-width:59%}
+#results .sample span,#kind{color:var(--mint)}
+#lakeCard{bottom:8.5vh;padding:22px;width:352px}
+#picked{font-size:28px;line-height:1.28;letter-spacing:.02em;margin:9px 0 5px;overflow-wrap:anywhere}
+#where,#summary{font-size:13px;color:#b2c9dc;font-variant-numeric:tabular-nums}
+#summary{margin-top:12px;color:#edf5fd}
+#kind{letter-spacing:.12em;font:560 11px Inter,system-ui}
+#epochs{display:flex;gap:3px;padding:4px;border-radius:var(--r-md);background:#bdd9ff14;margin-top:16px;border:1px solid var(--line)}
+#epochs button{flex:auto;border-radius:var(--r-sm);height:34px;color:#aac0d4;font-size:12.5px;font-variant-numeric:tabular-nums}
+#epochs .on{color:var(--mint);background:#57e2d02e;box-shadow:inset 0 0 0 1px #8cf3e13b}
+#detail{margin-top:14px;width:100%;min-height:42px;font-size:14px;white-space:normal}
+#dismiss{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%}
+#dismiss svg{width:16px}
+#legend{bottom:26px;display:flex;gap:18px;font-size:12px;color:#cfe1f1}
+#legend span:before{content:'';display:inline-block;background:var(--mint);width:7px;height:7px;border-radius:50%;margin-right:7px}
+#legend span+span:before{background:#91d8ff}
+#atlasTip{bottom:26px;left:50%;transform:translateX(-50%);color:#cbe0f2;font-size:12.5px;padding:9px 18px;pointer-events:none;border-radius:var(--r-pill)}
+#legend.change span:first-child:before{background:#ff9456}
+#legend.change span:nth-child(2):before{background:#61e4a1}
+#legend.change span:nth-child(3):before{background:#4385d5}
+#finder:has(#results:not([hidden]))~#legend{visibility:hidden}
+@media(prefers-reduced-transparency:reduce){
+ #explore,.finderTop,#lakeCard,#results,#atlasTip{backdrop-filter:none;-webkit-backdrop-filter:none;background:#091727}
+}
+@media(min-width:760px) and (max-width:1190px){
+ #lakeCard{width:306px;padding:18px}
+ #explore{padding:0 15px}
+}
+@media(max-width:759px){
+ #more{width:28px;height:28px}
+ #explore{font-size:13px;height:42px;padding:0 14px;gap:6px}
+ #factor{font-size:10px;line-height:25px}
+ #finder{top:calc(var(--bar) + 12px);width:90vw}
+ .finderTop{height:44px}
+ #results{max-height:calc(100dvh - 218px)}
+ #globe.exploring{min-height:480px}
+ #lakeCard{bottom:12px;width:90vw;padding:14px 16px}
+ #picked{font-size:22px;margin:3px 0}
+ #where,#summary{font-size:12px}
+ #summary{margin-top:4px}
+ #epochs,#detail{margin-top:8px}
+ #epochs button{height:29px;font-size:12px}
+ #detail{min-height:36px;font-size:13px}
+ #legend{display:none}
+ #atlasTip{width:max-content;bottom:20px}
+ .exploring .flight{top:24%;right:2vw}
+ #kind{font-size:10px}
+ #legend.change{display:flex;bottom:auto;top:125px;width:90vw;justify-content:center;font-size:11px;color:white}
+ .exploring #world{touch-action:none}
+ .english{font-size:clamp(14px,4.3vw,20px)}
+ .lakeBtn b{left:6px;letter-spacing:0;font-size:11px}
+}
+@media(max-width:370px){#explore svg{display:none}.english{font-size:14px}}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>澜图 HydroScope ｜ 湖泊遥感巡查</title>
+<meta name="theme-color" content="#040911">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23051120'/%3E%3Cpath d='M3 24Q11 29 20 20T37 16M6 30Q13 35 23 26T33 22M7 16Q14 19 20 13T32 8' stroke='%2379efe0' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="hydro/main.css">
+<link rel="stylesheet" href="hydro/atlas.css">
+<link rel="stylesheet" href="hydro/terrain.css">
+<link rel="stylesheet" href="hydro/evidence.css">
+</head>
+<body>
+<header>
+ <button class="brand" data-go="globe" aria-label="澜图首页">
+  <svg class="logo" width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true"><defs><clipPath id="orb"><circle cx="22" cy="22" r="20"/></clipPath><linearGradient id="brand" x2="0.4" y2="1"><stop stop-color="#a9ffee"/><stop offset="1" stop-color="#37ced2"/></linearGradient></defs><g clip-path="url(#orb)" stroke="url(#brand)" stroke-width="4"><path d="M-2 5Q12 15 22 4T46 2M-2 12Q12 22 22 11T46 9M-2 19Q12 29 22 18T46 16M-2 26Q12 36 22 25T46 23M-2 33Q12 43 22 32T46 30M-2 40Q12 50 22 39T46 37"/></g></svg>
+  <b>澜图</b><span>HydroScope</span>
+ </button>
+ <nav aria-label="主导航">
+  <button data-go="globe" class="current"><i data-lucide="earth"></i>地球总览</button>
+  <button data-go="compare"><i data-lucide="split-square-horizontal"></i>影像对比</button>
+  <button data-go="review"><i data-lucide="clipboard-list"></i>复核清单<em id="reviewNum" hidden></em></button>
+ </nav>
+ <div class="utilities">
+  <label class="roleSwitch" title="切换本机演示身份">
+   <span class="demoTag">本机演示</span>
+   <select id="demoRole" aria-label="切换本机演示身份"></select>
+  </label>
+  <i class="vline"></i>
+  <button id="source" title="数据与模型"><i data-lucide="database"></i><span>数据与模型</span></button><i class="vline"></i>
+  <button id="fullscreen" class="icon" title="全屏" aria-label="全屏"><i data-lucide="maximize"></i></button>
+ </div>
+</header>
+<main>
+<section id="globe" class="page">
+ <div id="universe"><canvas id="world" aria-label="可拖动、缩放和点选湖泊的地球"></canvas><canvas id="overlay" aria-hidden="true"></canvas>
+ <div id="pin"><button id="beacon" aria-label="进入当前研究区"></button><span></span><button id="flag" data-go="compare"><b>鄱阳湖</b><small></small></button></div>
+ </div>
+ <div id="feature">
+   <div class="kicker"><span class="rule"></span>湖泊水域变化监测<span class="knum" id="ordinal">01 / 12</span></div>
+   <div id="headline">
+    <h1 id="lake">鄱阳湖</h1><div class="english" id="en">Poyang Lake</div>
+    <div id="country"><i data-lucide="map-pin"></i><span>中国　江西省</span></div>
+    <div class="heroStats">
+     <div><div class="legendTxt">研究区水域净变化</div><strong id="net">—</strong><span class="unit">km²</span></div>
+     <div><div class="legendTxt">变化率</div><strong id="pct">—</strong></div>
+    </div>
+    <div class="period"><span id="date0"></span><i data-lucide="arrow-right"></i><span id="date1"></span><span class="muted" id="estimate">模型估算</span><button id="seeYear" type="button">查看 2026 ↗</button></div>
+   </div>
+   <div class="heroActions">
+    <button class="cta" id="dive"><span>飞入三维湖区</span><span class="ctaOrb" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span></button>
+    <button id="explore"><i data-lucide="earth"></i><span>探索湖泊</span></button>
+   </div>
+ </div>
+ <div class="carouselDock">
+  <div class="carousel" id="lakes" aria-label="切换观测区"></div>
+  <div class="carouselDots" id="lakeGroups" aria-label="研究区分组"></div>
+ </div>
+ <div id="atlas" hidden>
+   <div id="finder">
+     <div class="finderTop"><button id="back" aria-label="返回总览" title="返回总览">←</button>
+     <input id="query" placeholder="搜索湖泊名或国家" aria-label="搜索湖泊名或样本所在国家" autocomplete="off">
+     <button id="browse" aria-label="湖泊目录">目录 ⌄</button></div>
+     <div id="results" hidden></div>
+   </div>
+   <div id="atlasTip">拖动旋转 · 滚轮缩放 · 点选湖泊</div>
+   <div id="lakeCard" hidden aria-live="polite">
+     <div id="cardBody"><small id="kind"></small><h2 id="picked"></h2><p id="where"></p><p id="summary"></p></div>
+     <div id="epochs"><button>2020</button><button>2022</button><button>变化</button></div>
+     <button id="atlasDive">飞入三维湖区　↗</button>
+     <button id="detail" class="cta"></button>
+     <button id="dismiss" aria-label="关闭湖泊信息"><i data-lucide="x"></i></button>
+   </div>
+   <div id="legend"><span>双期影像</span><span>地理位置</span></div>
+ </div>
+ <div class="flight">
+  <output id="factor">1.0×</output>
+  <button class="icon" id="zoomIn" title="放大" aria-label="放大"><i data-lucide="plus"></i></button>
+  <button class="icon" id="zoomOut" title="缩小" aria-label="缩小"><i data-lucide="minus"></i></button>
+  <button class="icon" id="recenter" title="定位研究区" aria-label="定位研究区"><i data-lucide="locate-fixed"></i></button>
+ </div>
+ <div class="footnote"><span><i data-lucide="satellite"></i>Sentinel-2 L2A</span><span>历史影像</span><span>约 160 m / 像元</span></div>
+ <div class="dragTip"><i data-lucide="mouse"></i>点选湖泊　·　拖动旋转　·　滚轮缩放</div>
+</section>
+<section id="terrain" class="page" hidden>
+ <canvas id="relief" aria-label="三维湖区。拖动旋转，滚轮缩放，点击地形复核网格。"></canvas>
+ <div id="landText">
+  <button id="landBack">←　返回地球</button>
+  <div class="kicker"><span class="rule"></span>三维湖区　/　<span id="landNum"></span></div>
+  <h1 id="landName"></h1><div class="english" id="landEn"></div>
+  <p id="landPlace"></p>
+  <div id="landValue"><p id="landUnit"></p><strong id="landArea"></strong> km²</div>
+  <div id="landTabs"><button></button><button></button><button>变化</button></div>
+  <div id="landKey"></div>
+  <button id="landCompare" class="cta"><span>对比卫星影像</span><span class="ctaOrb" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span></button>
+ </div>
+ <div id="landTools">
+   <button id="landExpand" aria-label="切换全屏沉浸视角" title="全屏沉浸视角" aria-pressed="false"><i data-lucide="expand"></i></button>
+   <button id="spin" aria-label="自动环绕" title="自动环绕" aria-pressed="false">⟳</button>
+   <button id="closer" aria-label="放大三维地形"><i data-lucide="plus"></i></button>
+   <button id="farther" aria-label="缩小三维地形"><i data-lucide="minus"></i></button>
+   <button id="landReset" title="恢复初始视角" aria-label="恢复初始视角"><i data-lucide="locate-fixed"></i></button>
+ </div>
+ <div id="landHint">拖动旋转　·　滚轮缩放　·　点选地形复核</div>
+ <div id="landMeta"></div>
+ <div id="landHover" hidden></div>
+ <div id="landQueue" hidden><span>变化前三</span><div></div></div>
+</section>
+<section id="compare" class="page" hidden>
+ <div id="mapArea">
+  <div id="imageView">
+    <canvas id="map" aria-label="两期卫星影像对比，拖动平移，滚轮缩放"></canvas>
+    <div id="separator"><button aria-label="左右拖动对比" id="handle"><i data-lucide="chevrons-left-right"></i></button></div>
+    <input id="split" type="range" min="0" max="100" value="50" aria-label="对比滑块">
+    <div class="tag" id="early"></div><div class="tag" id="late"></div>
+    <div class="key" id="proofKey" hidden><span>同向变化</span><span>模型分歧</span><span>仅指数</span><span>无效区</span></div>
+    <div class="key" id="key" hidden><span>水转陆</span><span>陆转水</span><span>稳定水域</span><span>无效区</span></div>
+    <div class="key" id="singleKey"><span>模型识别水域</span><span>无效区</span></div>
+    <div id="focusBox" hidden></div>
+   </div>
+   <div class="mode" id="modes"><button data-mode="enhanced" class="selected">水体增强</button><button data-mode="rgb">自然色</button><button data-mode="change">变化分布</button><button data-mode="evidence">证据对照</button></div>
+   <div class="tools"><button id="mapPlus" title="放大" class="icon"><i data-lucide="plus"></i></button><button id="mapMinus" title="缩小" class="icon"><i data-lucide="minus"></i></button><button id="mapReset" title="重置影像" class="icon"><i data-lucide="scan"></i></button></div>
+   <div class="mapRead"><span id="pixel">点击影像定位复核网格</span><span id="scale"></span></div>
+ </div>
+ <aside id="side">
+   <div class="panelHeading"><label><select id="region" aria-label="研究区"></select></label><span class="chip"><i></i>随机森林</span></div>
+   <div id="timeControls" hidden>
+    <label for="timePair">观测期</label><select id="timePair" aria-label="鄱阳湖观测期"></select>
+    <p id="timeInfo" role="status"></p>
+   </div>
+   <div id="stats"></div>
+   <div class="reviewHead"><h3>重点复核区</h3><span id="reviewed"></span></div>
+   <div id="lanes" aria-label="核查分流"><button data-lane="top">变化前三</button><button data-lane="check">优先核查</button><button data-lane="read">人工判读</button></div>
+   <p id="hint"></p>
+   <div id="tiles"></div>
+   <div id="inspect" hidden></div>
+   <div class="exportLine"><button id="report" class="cta"><i data-lucide="file-down"></i>导出巡查报告</button></div>
+ </aside>
+</section>
+<section id="review" class="page" hidden>
+ <div class="reviewWrap">
+  <div class="reviewTop">
+   <div>
+    <div class="kicker"><span class="rule"></span>人工核查与闭环协作<span class="demoBadge">本机演示</span></div>
+    <h2 id="reviewHeading">复核清单</h2>
+   </div>
+   <div class="reviewActions">
+    <div class="viewTabs" role="tablist" aria-label="视图切换">
+     <button type="button" role="tab" data-view="notes" class="selected" aria-selected="true"><i data-lucide="clipboard-list"></i>复核清单</button>
+     <button type="button" role="tab" data-view="tasks" aria-selected="false"><i data-lucide="list-checks"></i>巡查任务<em id="taskTabNum" hidden></em></button>
+    </div>
+    <button class="cta" id="csv"><i data-lucide="download"></i><span>导出复核 CSV</span></button>
+    <button id="eventsCsv" class="ghostBtn" hidden>导出历史 CSV</button>
+    <button class="cta" id="tasksCsv" hidden><i data-lucide="file-down"></i><span>导出任务 CSV</span></button>
+   </div>
+  </div>
+  <div id="notesPane">
+   <p class="reviewLead">汇总各研究区变化面积前三的优先网格、手动标记及已建任务的网格。复核标记与巡查任务分开存储，均保存在当前浏览器，不会改写模型统计。</p>
+   <div id="filters"><button class="selected" data-filter="all">全部</button><button data-filter="pending">待复核</button><button data-filter="done">已复核</button></div>
+   <div id="records"></div>
+  </div>
+  <div id="tasksPane" hidden>
+   <div class="taskIntro">
+    <p class="reviewLead">围绕具体研究区与双期影像网格建单派发，支持接单处理、核查反馈、退回重查与验收归档。当前为本机演示存储，换浏览器或清理站点数据前建议导出 CSV。</p>
+    <div class="personaBar" id="personaBar" aria-label="演示身份快捷切换"></div>
+   </div>
+   <button id="mine" type="button" hidden>我的待办</button>
+   <div class="taskMetrics" id="taskMetrics"></div>
+   <div class="taskToolbar">
+    <div id="taskStatusFilters" class="filterGroup" aria-label="按任务状态筛选">
+     <button type="button" class="selected" data-tstatus="all">全部状态</button>
+     <button type="button" data-tstatus="pending">待处理</button>
+     <button type="button" data-tstatus="in_progress">处理中</button>
+     <button type="button" data-tstatus="returned">已退回</button>
+     <button type="button" data-tstatus="submitted">待验收</button>
+     <button type="button" data-tstatus="completed">已完成</button>
+    </div>
+    <div class="taskSelects">
+     <label class="filterField"><span>负责人</span><select id="taskAssigneeFilter" aria-label="按负责人筛选"></select></label>
+     <label class="filterField"><span>研究区</span><select id="taskRegionFilter" aria-label="按研究区筛选"></select></label>
+    </div>
+   </div>
+   <div id="taskList"></div>
+  </div>
+ </div>
+</section>
+</main>
+<div id="descent" hidden><span id="flyLabel" role="status"></span><button id="abortFlight">取消</button></div>
+<dialog id="about">
+ <button class="icon close" id="close" aria-label="关闭"><i data-lucide="x"></i></button>
+ <div class="kicker"><span class="rule"></span>HydroScope</div><h2>数据与模型</h2>
+ <div id="method"></div>
+</dialog>
+<div id="status" role="status" hidden></div>
+<script src="vision/vendor/three.min.js"></script>
+<script src="hydro/icons.js"></script>
+<script src="hydro/data/catalog.js"></script>
+<script src="hydro/data/poyang-2026.js"></script>
+<script src="hydro/planet.js"></script>
+<script src="hydro/globe.js"></script>
+<script src="hydro/analysis.js"></script>
+<script src="hydro/periods.js"></script>
+<script src="hydro/data/lakes.js"></script>
+<script src="hydro/atlas.js"></script>
+<script src="hydro/data/terrain.js"></script>
+<script src="hydro/terrain.js"></script>
+<script src="hydro/tasks.js"></script>
+<script src="hydro/app.js"></script>
+</body></html>

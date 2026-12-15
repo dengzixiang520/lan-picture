@@ -1,0 +1,25 @@
+# Large release archives & temporary caches
+*.zip
+~$*.docx
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+hydro/data/cache/
+hydro/data/rasters.js
+
+# Legacy non-HydroScope prototypes (keep vision/vendor/ for Three.js & Inter font)
+aurora/
+aurora.js
+earth.html
+game.js
+styles.css
+stage.html
+vision/*
+!vision/vendor/
+vision/vendor/icons.js
+
+# Superseded draft documents & handover notes
+【赛题1-模板1】创新赛-作品信息收集表-境演VisionStage（初赛初稿）.docx
+【赛题1-模板1】创新赛-作品信息收集表-澜图HydroScope（初赛初稿）.docx
+澜图-开发交接与改造清单.docx

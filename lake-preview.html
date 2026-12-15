@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澜图 · 湖泊视觉实验室</title>
+<link rel="stylesheet" href="hydro/preview.css">
+</head>
+<body data-scene="0">
+<header>
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12Q17 15 24 6L31 6M2 20Q12 24 23 16T38 13M3 28Q12 32 23 24T38 21M10 36Q18 37 25 31T36 30"/></svg>澜图 <em>HydroScope</em></a>
+  <nav aria-label="视觉方案"><button>岸线叠影</button><button>时光切片</button><button>群湖图鉴</button></nav>
+  <a class="home" href="index.html">探索地球　↗</a>
+</header>
+<main>
+<section id="stage">
+ <div id="back"><canvas id="art"></canvas></div>
+ <div class="grid"></div>
+ <div id="story">
+  <div class="over"><i></i> 湖泊遥感档案 <span id="number"></span></div>
+  <h1 id="title"></h1><div id="latin"></div>
+  <div id="place"></div>
+  <div class="metric"><small>研究区水域净变化</small><div><strong id="net"></strong> km² <b id="rate"></b></div></div>
+  <div class="mini" id="mini"></div>
+  <div id="choice"><button>两期叠加</button><button>仅早期</button><button>仅晚期</button></div>
+  <button class="jump" id="jump">拖动对比影像 <span>↗</span></button>
+ </div>
+ <div id="scan">
+  <div id="handle"><span>‹　›</span></div>
+  <input id="swipe" type="range" min="0" max="1000" value="530" aria-label="拖动对比卫星影像">
+  <div id="dates"><span id="a"></span><span id="b"></span></div>
+ </div>
+ <div id="note"></div>
+ <div id="loading" role="status">正在提取水域轮廓…</div>
+ <div id="pager"><button id="prev" aria-label="上一个湖区">←</button><span id="count"></span><button id="next" aria-label="下一个湖区">→</button></div>
+</section>
+<section id="wall" hidden>
+ <div class="line"><div><div class="over"><i></i> 2020 · 2022</div><h2>群湖图鉴</h2></div>
+ <select id="sort" aria-label="排列方式"><option value="original">档案顺序</option><option value="amount">按净变化绝对值</option><option value="loss">按减少面积</option><option value="gain">按增加面积</option></select></div>
+ <p>12 个研究区的早期水域形态与两期净变化估算。点选一幅，查看两期轮廓。</p>
+ <div id="tiles"></div>
+</section>
+</main>
+<footer><span>Sentinel-2 L2A　 /　历史影像 · 模型估算</span><span id="caption"></span></footer>
+<script src="hydro/data/catalog.js"></script>
+<script src="hydro/analysis.js"></script>
+<script src="hydro/preview.js"></script>
+</body></html>

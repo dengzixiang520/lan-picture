@@ -1,0 +1,58 @@
+#proofKey span:nth-child(1):before{background:#56f4c6}
+#proofKey span:nth-child(2):before{background:#ffab53}
+#proofKey span:nth-child(3):before{background:#a994ff}
+#lanes,.proofCases{display:flex;gap:4px}
+#lanes{background:#091522;padding:3px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+#lanes button{flex:1;color:#abbaCA;font-size:12px;padding:8px 3px;border-radius:9px}
+#lanes button[aria-pressed=true],#mine[aria-pressed=true]{color:#90f7e1;background:#1b4147}
+#tiles.scrollList{max-height:204px;overflow-y:auto;scrollbar-width:thin}
+.routeTag{font:11px "Microsoft YaHei",sans-serif;padding:3px 6px;border-radius:6px;background:#a4bdce16}
+.routeTag.check,.evidenceCard.check .proofTitle b{color:#83efd8}
+.routeTag.read,.evidenceCard.read .proofTitle b{color:#ffc47a}
+.evidenceCard{background:linear-gradient(130deg,#132c38,#101e30);border:1px solid #b2dafe24;padding:13px;border-radius:12px;margin:12px 0;font-size:12px}
+.evidenceCard.read{background:linear-gradient(125deg,#342b24,#121f2c)}
+.proofTitle{display:flex;justify-content:space-between;align-items:center}
+.proofTitle b{font-size:15px}
+.proofTitle button{color:var(--mint);padding:4px 0}
+.proofCount{margin:6px 0;color:#d0e1ea;font-variant-numeric:tabular-nums}
+.support{height:5px;background:#ffab53;border-radius:4px;overflow:hidden}
+.support i{background:#56f4c6;display:block;height:100%}
+.evidenceCard p{margin:8px 0;line-height:1.65;color:#bfd3e0}
+.evidenceCard details{margin-top:7px}
+.evidenceCard summary{cursor:pointer;color:#9eb9c9}
+.proofCases button{flex:1;flex-direction:column;padding:7px 2px;gap:2px;border-radius:8px;background:#0613239e;font-size:11px}
+.proofCases button:hover{background:#25404a}
+.proofCases button b{font-size:13px;color:#56f4c6}
+.proofCases button:nth-child(2) b{color:#ffab53}
+.proofCases button:last-child b{color:#baa8ff}
+.taskEvidence{grid-column:1/-1}
+#mine{background:#112538;padding:8px 13px;border:1px solid var(--line);border-radius:20px;color:var(--mint);margin-top:12px;font-size:13px}
+@media(max-width:960px){
+ #modes button{font-size:12px;padding:7px 9px}
+}
+@media(max-width:759px){
+ #tasksPane{display:flex;flex-direction:column}
+ #tasksPane .taskIntro .reviewLead{display:none}
+ #tasksPane .taskMetrics{order:4;margin-top:20px}
+ #mine{align-self:flex-start}
+ #tasksPane .taskToolbar{gap:8px;margin:10px 0}
+ #tasksPane .personaBar{padding:8px;gap:4px}
+ #tasksPane .personaBar button{padding:5px 6px;font-size:11px}
+ .reviewActions{gap:7px}
+ .reviewActions #eventsCsv,.reviewActions #tasksCsv{font-size:12px;min-height:34px;padding:6px 10px}
+ #taskStatusFilters{display:flex;max-width:90vw;overflow:auto;flex-wrap:nowrap;justify-content:flex-start}
+ #proofKey{font-size:10px;gap:8px;padding:7px 9px}
+ #proofKey span:before{margin-right:4px}
+ #modes button{font-size:11px;padding:7px 8px}
+}
+@media(max-width:365px){#lanes button{font-size:11px}#modes button{padding:6px 5px}}
+
+
+#seeYear{font-weight:600;font-family:inherit;font-size:12px;color:#89f5e3;background:#12393fc9;border:1px solid #70e6dc55;border-radius:16px;padding:4px 10px;white-space:nowrap}
+#seeYear:hover{background:#205059}
+#timeControls{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center;margin:12px 0;padding:10px 12px;border-radius:12px;border:1px solid #41727482;background:#12343f82;color:#b9cece;font-size:12px}
+#timeControls[hidden],#seeYear[hidden]{display:none}
+#timePair{width:100%;min-width:0;background:#102834;color:#92f7e5;border:0;cursor:pointer;font-size:13px;font-weight:600;padding:4px 2px}
+#timePair option{background:#102032;color:#ecf8ff}
+#side #timeInfo{grid-column:1/-1;margin:0;font-size:11px;line-height:1.6;color:#b8c9d9}
+@media(max-width:375px){#seeYear{font-size:11px;padding:3px 6px}#timePair{font-size:12px}}
